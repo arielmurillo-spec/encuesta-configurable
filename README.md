@@ -1,5 +1,7 @@
 # Encuesta configurable
 
+[![CI](https://github.com/arielmurillo-spec/encuesta-configurable/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/arielmurillo-spec/encuesta-configurable/actions/workflows/ci.yml)
+
 Encuesta para personas que quieren abrir un negocio. Quien responde recibe un consejo con cada respuesta, y el administrador decide qué preguntas se muestran.
 
 - **Encuesta pública (`/encuesta`):** muestra las preguntas activas, señala las obligatorias y da una sugerencia al elegir Sí, En parte o No.
@@ -50,6 +52,19 @@ docker compose stop
 
 Los datos se conservan. Para volver a levantar todo, ejecuta otra vez `preparar.ps1`: se puede repetir sin perder datos.
 
+### Dónde se guardan los datos
+
+Las preguntas y respuestas no están dentro del contenedor de MariaDB, sino en un volumen de Docker llamado `datos_db`. El contenedor se puede detener, borrar o volver a crear, y al arrancar usa otra vez el mismo volumen.
+
+| Comando | Contenedores | Datos |
+|---|---|---|
+| `docker compose stop` | Se detienen | Se conservan |
+| `docker compose up -d` | Se crean o se inician | Se conservan |
+| `docker compose down` | Se borran | Se conservan |
+| `docker compose down -v` | Se borran | **Se borran** |
+
+La opción `-v` es la que elimina los volúmenes del proyecto, y no se puede deshacer. Un volumen tampoco es una copia de seguridad: si los datos importan, haz copias aparte.
+
 ## Ejecutar las pruebas
 
 Con el proyecto levantado, en otra ventana de PowerShell:
@@ -68,6 +83,37 @@ npm.cmd run build
 npm.cmd run lint
 ```
 
+## Integración y entrega continua (CI/CD)
+
+### Integración continua
+
+En cada push y pull request hacia `main`, GitHub Actions ejecuta [ci.yml](.github/workflows/ci.yml) con dos jobs en paralelo:
+
+- **Backend:** levanta MariaDB 11.4 con la base `encuesta_test`, prepara PHP 8.4 y ejecuta `php artisan test`.
+- **Frontend:** prepara Node.js 22, instala las dependencias con `npm ci` y ejecuta `npm run lint` y `npm run build`.
+
+La insignia del principio muestra el resultado más reciente en `main`.
+
+### Despliegue en producción
+
+El despliegue no está automatizado. Con la integración continua en verde, estos serían los pasos:
+
+1. **Construir los artefactos.** Compilar el frontend con `npm ci` y `npm run build`, que genera `frontend/dist`, y crear una imagen de la API con el código incluido y las dependencias de `composer install --no-dev --optimize-autoloader`. La imagen de `docker/api` es solo para desarrollo: usa `php artisan serve`, así que en producción hace falta un servidor como Nginx con PHP-FPM.
+2. **Configurar las variables de entorno.** Guardar `APP_KEY`, las claves de la base de datos y `ADMIN_PASSWORD` en el gestor de secretos del servidor o de GitHub, nunca en el repositorio. Usar `APP_ENV=production`, `APP_DEBUG=false` y claves distintas de las de ejemplo.
+3. **Actualizar la base de datos.** Hacer una copia de seguridad y aplicar las migraciones. `--force` es necesario porque Laravel pide confirmación en producción:
+
+   ```powershell
+   php artisan migrate --force
+   ```
+
+   Solo la primera vez, crear la cuenta de administración con `ADMIN_EMAIL` y `ADMIN_PASSWORD`:
+
+   ```powershell
+   php artisan db:seed --class=AdminSeeder --force
+   ```
+
+4. **Publicar y comprobar.** Servir `frontend/dist` y la API en el mismo dominio, con HTTPS: las rutas `/api` van a Laravel y las demás, a `index.html`. Después, verificar que `/up` responde y que la encuesta carga.
+
 ## Estructura
 
 ```text
@@ -79,6 +125,7 @@ frontend/src/        Pantallas en React
   paginas/           Encuesta, inicio de sesión y administración
   componentes/       Piezas compartidas
   estilos.css        Variables de diseño y estilos
+.github/workflows/   Integración continua
 docker/              Imagen de la API y base de pruebas
 docker-compose.yml   Base de datos y API
 preparar.ps1         Prepara y levanta todo
