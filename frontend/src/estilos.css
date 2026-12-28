@@ -371,6 +371,17 @@ textarea {
   gap: var(--espacio-6);
 }
 
+/* Contador fijo arriba mientras se recorre la encuesta */
+.progreso {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: var(--espacio-3);
+  border-bottom: var(--borde-linea);
+  background: var(--color-fondo);
+  font-weight: var(--peso-medio);
+}
+
 .pregunta {
   min-width: 0;
   margin: 0;
@@ -383,6 +394,11 @@ textarea {
   padding: 0;
   font-size: var(--texto-l);
   font-weight: var(--peso-medio);
+}
+
+/* Deja sitio al contador fijo, al enunciado y al error al llevar el foco a una pregunta */
+.pregunta input {
+  scroll-margin-top: calc(var(--espacio-7) * 4);
 }
 
 .pregunta--error .opcion {
