@@ -7,7 +7,7 @@ Plan por etapas basado en [ESPECIFICACION.md](ESPECIFICACION.md). Al terminar ca
 - [x] Etapa 1: Esqueleto y Docker
 - [x] Etapa 2: Backend y datos
 - [x] Etapa 3: Pantallas y diseño
-- [ ] Etapa 4: Pruebas
+- [x] Etapa 4: Pruebas
 
 ## Decisiones
 
@@ -135,6 +135,6 @@ cd frontend; npm run build
 
 ### Comprobación
 
-- [ ] Todas las pruebas salen en verde y los datos de desarrollo siguen intactos.
-- [ ] Al quitar temporalmente la validación de obligatorias, su prueba falla; después se restaura.
-- [ ] El proyecto se puede clonar en otra carpeta y levantar siguiendo solo el README, con el entorno original detenido para liberar los puertos.
+- [x] Todas las pruebas salen en verde y los datos de desarrollo siguen intactos.
+- [x] Al quitar temporalmente la validación de obligatorias, su prueba falla; después se restaura.
+- [x] El proyecto se puede clonar en otra carpeta y levantar siguiendo solo el README, con el entorno original detenido para liberar los puertos.
