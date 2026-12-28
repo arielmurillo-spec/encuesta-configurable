@@ -35,6 +35,7 @@ if (-not (Select-String -Path 'backend\.env' -Pattern '^APP_KEY=.+' -Quiet)) {
     }
 }
 Invoke-Paso 'Levantando la base de datos y la API' { docker compose up -d --wait }
+Invoke-Paso 'Creando la base de pruebas' { docker compose exec -T db sh /docker-entrypoint-initdb.d/crear-base-pruebas.sh }
 Invoke-Paso 'Aplicando migraciones y datos iniciales' { docker compose exec -T api php artisan migrate --seed --force }
 
 Write-Host "`nAPI lista en http://localhost:8000" -ForegroundColor Green

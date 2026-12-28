@@ -1,0 +1,2 @@
+# Los scripts se ejecutan en Linux, dentro de Docker: necesitan saltos de linea LF.
+*.sh text eol=lf
