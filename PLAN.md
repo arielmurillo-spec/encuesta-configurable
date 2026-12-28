@@ -5,7 +5,7 @@ Plan por etapas basado en [ESPECIFICACION.md](ESPECIFICACION.md). Al terminar ca
 **Estado**
 
 - [x] Etapa 1: Esqueleto y Docker
-- [ ] Etapa 2: Backend y datos
+- [x] Etapa 2: Backend y datos
 - [ ] Etapa 3: Pantallas y diseño
 - [ ] Etapa 4: Pruebas
 
@@ -68,8 +68,8 @@ El segundo comando puede variar según cómo quede montada la carpeta.
 | `GET /api/admin/preguntas` | Administrador | Listar todas las preguntas |
 | `POST /api/admin/preguntas` | Administrador | Crear una pregunta |
 | `PUT /api/admin/preguntas/{id}` | Administrador | Editar, activar o desactivar, marcar obligatoria |
-| `GET /api/encuesta` | Público | Listar las preguntas activas |
-| `POST /api/encuesta/envios` | Público | Enviar respuestas, dentro de una transacción |
+| `GET /api/preguntas` | Público | Listar las preguntas activas |
+| `POST /api/envios` | Público | Enviar respuestas, dentro de una transacción |
 
 ### Comandos
 
@@ -82,10 +82,10 @@ docker compose exec api php artisan route:list --path=api
 
 ### Comprobación
 
-- [ ] `GET /api/encuesta` devuelve solo las preguntas activas.
-- [ ] Crear una pregunta sin iniciar sesión devuelve **401**.
-- [ ] Un envío válido devuelve **201** y aparece en `envios` y `respuestas`.
-- [ ] Un envío sin una respuesta obligatoria devuelve **422**, y el número de filas no cambia en ninguna de las dos tablas.
+- [x] `GET /api/preguntas` devuelve solo las preguntas activas.
+- [x] Crear una pregunta sin iniciar sesión devuelve **401**.
+- [x] Un envío válido devuelve **201** y aparece en `envios` y `respuestas`.
+- [x] Un envío sin una respuesta obligatoria devuelve **422**, y el número de filas no cambia en ninguna de las dos tablas.
 
 ## Etapa 3: Pantallas y diseño
 
