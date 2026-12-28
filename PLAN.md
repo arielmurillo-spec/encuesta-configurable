@@ -4,7 +4,7 @@ Plan por etapas basado en [ESPECIFICACION.md](ESPECIFICACION.md). Al terminar ca
 
 **Estado**
 
-- [ ] Etapa 1: Esqueleto y Docker
+- [x] Etapa 1: Esqueleto y Docker
 - [ ] Etapa 2: Backend y datos
 - [ ] Etapa 3: Pantallas y diseño
 - [ ] Etapa 4: Pruebas
@@ -43,10 +43,10 @@ El segundo comando puede variar según cómo quede montada la carpeta.
 
 ### Comprobación
 
-- [ ] `docker compose ps` muestra `db` y `api` activos.
-- [ ] `http://localhost:8000/up` responde correctamente.
-- [ ] `http://localhost:5173` muestra la página inicial de React (con `npm run dev` en `frontend/`).
-- [ ] `docker compose exec api php artisan migrate:status` lista las migraciones, lo que confirma la conexión con MariaDB.
+- [x] `docker compose ps` muestra `db` y `api` activos.
+- [x] `http://localhost:8000/up` responde correctamente.
+- [x] `http://localhost:5173` muestra la página inicial de React (con `npm run dev` en `frontend/`).
+- [x] `docker compose exec api php artisan migrate:status` lista las migraciones, lo que confirma la conexión con MariaDB.
 
 ## Etapa 2: Backend y datos
 

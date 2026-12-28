@@ -1,0 +1,14 @@
+# Configuracion local con claves
+.env
+
+# Dependencias y resultados generados
+node_modules/
+vendor/
+dist/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
