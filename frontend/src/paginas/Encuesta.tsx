@@ -78,6 +78,7 @@ function Formulario({ preguntas, respuestas, alResponder, alActualizar, alEnviar
   const [enviando, setEnviando] = useState(false)
   const formulario = useRef<HTMLFormElement>(null)
   const debeEnfocar = useRef(false)
+  const respondidas = preguntas.filter(({ id }) => respuestas[id]).length
 
   // Tras un rechazo, lleva a la primera pregunta con error.
   useEffect(() => {
@@ -140,6 +141,9 @@ function Formulario({ preguntas, respuestas, alResponder, alActualizar, alEnviar
           <span className="etiqueta">Obligatoria</span>
         </p>
       )}
+      <p className="progreso">
+        Respondidas {respondidas} de {preguntas.length}
+      </p>
       {preguntas.map((pregunta) => (
         <PreguntaEncuesta
           key={pregunta.id}
