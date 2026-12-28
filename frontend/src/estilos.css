@@ -1,0 +1,390 @@
+/* Estilos de toda la aplicación.
+   Las pantallas usan estas variables; no se escriben colores ni medidas sueltas. */
+
+/* ---------- Variables ---------- */
+:root {
+  /* Color: base */
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f1f3fb;
+  --color-texto: #171b33;
+  --color-texto-suave: #50567a;
+
+  /* Color: marca */
+  --color-primario: #2343c4;
+  --color-primario-oscuro: #182f8f;
+  --color-primario-suave: #e4e9ff;
+  --color-sobre-primario: #ffffff;
+
+  /* Color: sugerencias, como una etiqueta de precio */
+  --color-sugerencia: #ffd84d;
+  --color-sobre-sugerencia: #2e2600;
+
+  /* Color: mensajes */
+  --color-error: #b3202c;
+  --color-error-suave: #fdebec;
+  --color-exito: #14653a;
+  --color-exito-suave: #e3f5ea;
+
+  /* Color: líneas */
+  --color-linea: #d5d9ec;
+  --color-borde-control: #737a9e;
+
+  /* Tipografía */
+  --fuente: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --texto-s: 0.875rem;
+  --texto-m: 1rem;
+  --texto-l: 1.1875rem;
+  --texto-xl: 1.5rem;
+  --texto-titulo: clamp(1.875rem, 1.4rem + 2.4vw, 2.75rem);
+  --peso-normal: 400;
+  --peso-medio: 600;
+  --peso-fuerte: 800;
+  --interlineado: 1.55;
+  --interlineado-titulo: 1.12;
+
+  /* Espaciado */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2.25rem;
+  --espacio-7: 3.5rem;
+  --ancho-contenido: 44rem;
+  --ancho-corto: 24rem;
+  --alto-control: 2.75rem; /* 44 px: cómodo para tocar con el dedo */
+  --lado-casilla: 1.25rem;
+
+  /* Bordes */
+  --borde-fino: 1px;
+  --borde-grueso: 2px;
+  --borde-foco: 3px;
+  --radio-s: 0.375rem;
+  --radio-m: 0.75rem;
+  --borde-linea: var(--borde-fino) solid var(--color-linea);
+  --borde-control: var(--borde-grueso) solid var(--color-borde-control);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font: var(--peso-normal) var(--texto-m) / var(--interlineado) var(--fuente);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--interlineado-titulo);
+  font-weight: var(--peso-fuerte);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--texto-titulo);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--texto-xl);
+}
+
+h3 {
+  font-size: var(--texto-l);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: var(--borde-foco) solid var(--color-primario);
+  outline-offset: var(--borde-grueso);
+}
+
+/* ---------- Estructura ---------- */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--ancho-contenido) + 2 * var(--espacio-4));
+  margin-inline: auto;
+  padding-inline: var(--espacio-4);
+}
+
+.cabecera {
+  padding-block: var(--espacio-6);
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+}
+
+.cabecera p {
+  margin-top: var(--espacio-3);
+  font-size: var(--texto-l);
+}
+
+.cabecera :focus-visible {
+  outline-color: var(--color-sobre-primario);
+}
+
+/* Separación vertical uniforme entre los elementos de un grupo */
+.pila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.fila--separada {
+  justify-content: space-between;
+}
+
+.seccion {
+  padding-block: var(--espacio-6) var(--espacio-7);
+}
+
+.panel {
+  padding: var(--espacio-4);
+  border-radius: var(--radio-m);
+  background: var(--color-fondo-suave);
+}
+
+.formulario-corto {
+  max-width: var(--ancho-corto);
+}
+
+.texto-suave {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-s);
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  min-height: var(--alto-control);
+  padding: var(--espacio-2) var(--espacio-5);
+  border: var(--borde-grueso) solid var(--color-primario);
+  border-radius: var(--radio-s);
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+  font-weight: var(--peso-medio);
+  cursor: pointer;
+}
+
+.boton:hover {
+  border-color: var(--color-primario-oscuro);
+  background: var(--color-primario-oscuro);
+}
+
+.boton--secundario {
+  background: var(--color-fondo);
+  color: var(--color-primario);
+}
+
+.boton--secundario:hover {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-oscuro);
+}
+
+.boton:disabled {
+  border-color: var(--color-linea);
+  background: var(--color-linea);
+  color: var(--color-texto-suave);
+  cursor: not-allowed;
+}
+
+/* ---------- Formularios ---------- */
+.campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2);
+}
+
+.campo > label {
+  font-weight: var(--peso-medio);
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: var(--alto-control);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: var(--borde-control);
+  border-radius: var(--radio-s);
+  background: var(--color-fondo);
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control);
+  cursor: pointer;
+}
+
+.casilla input,
+.opcion input {
+  flex: none;
+  width: var(--lado-casilla);
+  height: var(--lado-casilla);
+  margin: 0;
+  accent-color: var(--color-primario);
+}
+
+/* Respuestas: Sí / En parte / No */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--espacio-2);
+}
+
+/* En celular, una debajo de otra (las variables no funcionan dentro de @media) */
+@media (max-width: 30rem) {
+  .opciones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: var(--alto-control);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: var(--borde-control);
+  border-radius: var(--radio-s);
+  background: var(--color-fondo);
+  cursor: pointer;
+}
+
+.opcion:hover {
+  border-color: var(--color-primario);
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--color-primario);
+  background: var(--color-primario-suave);
+  font-weight: var(--peso-medio);
+}
+
+/* ---------- Etiquetas y mensajes ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: var(--espacio-1) var(--espacio-2);
+  border-radius: var(--radio-s);
+  background: var(--color-fondo-suave);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-s);
+  font-weight: var(--peso-medio);
+}
+
+.etiqueta--activa {
+  background: var(--color-primario-suave);
+  color: var(--color-primario-oscuro);
+}
+
+.sugerencia {
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: var(--radio-m);
+  background: var(--color-sugerencia);
+  color: var(--color-sobre-sugerencia);
+}
+
+/* Error junto a un campo o pregunta */
+.error-campo {
+  color: var(--color-error);
+  font-weight: var(--peso-medio);
+}
+
+/* Aviso general. El texto siempre dice qué pasó: el color no es la única señal. */
+.aviso {
+  padding: var(--espacio-3) var(--espacio-4);
+  border: var(--borde-grueso) solid currentColor;
+  border-radius: var(--radio-m);
+  font-weight: var(--peso-medio);
+}
+
+.aviso--error {
+  background: var(--color-error-suave);
+  color: var(--color-error);
+}
+
+.aviso--exito {
+  background: var(--color-exito-suave);
+  color: var(--color-exito);
+}
+
+/* La región vacía no debe ocupar el espacio que añade .pila */
+.region-aviso:empty {
+  margin-top: calc(-1 * var(--espacio-4));
+}
+
+/* ---------- Administración ---------- */
+.lista-preguntas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pregunta-admin {
+  padding-block: var(--espacio-5);
+  border-top: var(--borde-linea);
+}
+
+.pregunta-admin > h2 {
+  font-size: var(--texto-l);
+}
+
+/* ---------- Encuesta ---------- */
+.formulario-encuesta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-6);
+}
+
+.pregunta {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pregunta legend {
+  margin-bottom: var(--espacio-3);
+  padding: 0;
+  font-size: var(--texto-l);
+  font-weight: var(--peso-medio);
+}
+
+.pregunta--error .opcion {
+  border-color: var(--color-error);
+}

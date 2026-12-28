@@ -6,7 +6,7 @@ Plan por etapas basado en [ESPECIFICACION.md](ESPECIFICACION.md). Al terminar ca
 
 - [x] Etapa 1: Esqueleto y Docker
 - [x] Etapa 2: Backend y datos
-- [ ] Etapa 3: Pantallas y diseño
+- [x] Etapa 3: Pantallas y diseño
 - [ ] Etapa 4: Pruebas
 
 ## Decisiones
@@ -108,12 +108,12 @@ npm run build   # comprueba también los tipos
 
 ### Comprobación
 
-- [ ] En `/admin` se puede iniciar sesión, crear una pregunta y marcarla como obligatoria.
-- [ ] En `/encuesta` aparece como obligatoria y al responder sale la sugerencia.
-- [ ] Al enviar sin responderla se ve un error claro junto a la pregunta.
-- [ ] Al desactivarla y recargar `/encuesta`, ya no aparece.
-- [ ] Con un ancho de 375 px (F12) no hay desplazamiento horizontal.
-- [ ] La encuesta se puede completar solo con el teclado, y Lighthouse no señala problemas de contraste ni de etiquetas.
+- [x] En `/admin` se puede iniciar sesión, crear una pregunta y marcarla como obligatoria.
+- [x] En `/encuesta` aparece como obligatoria y al responder sale la sugerencia.
+- [x] Al enviar sin responderla se ve un error claro junto a la pregunta.
+- [x] Al desactivarla y recargar `/encuesta`, ya no aparece.
+- [x] Con un ancho de 375 px (F12) no hay desplazamiento horizontal.
+- [x] La encuesta se puede completar solo con el teclado, y Lighthouse no señala problemas de contraste ni de etiquetas.
 
 ## Etapa 4: Pruebas
 
